@@ -1,0 +1,31 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python (для локального convert_media.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Секреты и локальные конфиги
+.env
+.env.local
+
+# Временные рабочие файлы и исходники медиа (не нужны на GitHub Pages)
+tmp/
+*.m4a
+*.wav
+*.ogg
+*.webm
+*.tmp
+*.bak

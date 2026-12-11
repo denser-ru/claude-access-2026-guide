@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude AI 2026: Безопасный доступ, антифрод и альтернативы</title>
+    <meta name="description" content="Почему в 2026 году банят миллионы аккаунтов Claude, как работает антифрод Anthropic (TLS JA4+, Persona KYC) и какие схемы доступа работают без риска.">
+    <link rel="canonical" href="https://denser-ru.github.io/claude-access-2026-guide/">
+
+    <!-- Open Graph / Telegram / Discord / X -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Claude AI 2026: Безопасный доступ и альтернативы">
+    <meta property="og:description" content="Разбор 11,4 млн банов Anthropic, ловушки Persona KYC и 2 рабочие схемы: OpenRouter + TypingMind и RDP Аргентина.">
+    <meta property="og:url" content="https://denser-ru.github.io/claude-access-2026-guide/">
+    <meta property="og:image" content="https://denser-ru.github.io/claude-access-2026-guide/assets/images/claude_security_hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand" onclick="showView('overview')">
+            <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+                <h1>Claude 2026 Hub</h1>
+                <span>База знаний &amp; Матрица доступа</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section-label">Навигация</div>
+            <div class="nav-item active amber-accent" id="nav-overview" onclick="showView('overview')">
+                <i class="fa-solid fa-compass" style="color:var(--accent-amber);"></i> Главная и тезисы
+            </div>
+
+            <div class="nav-section-label">Мультимедиа</div>
+            <div class="nav-item purple-accent" id="nav-podcast" onclick="showView('podcast')">
+                <i class="fa-solid fa-headphones" style="color:#c4b5fd;"></i> Аудиопересказ (MP3)
+            </div>
+            <div class="nav-item amber-accent" id="nav-slides" onclick="showView('slides')">
+                <i class="fa-solid fa-file-powerpoint" style="color:#fde68a;"></i> Презентация (11 слайдов)
+            </div>
+
+            <div class="nav-section-label">Полные текстовые исследования</div>
+            <div class="nav-item blue-accent" id="nav-doc-0" onclick="loadDoc(0)">
+                <span class="nav-num">01</span> Анализ банов и антифрода
+            </div>
+            <div class="nav-item blue-accent" id="nav-doc-1" onclick="loadDoc(1)">
+                <span class="nav-num">02</span> Содействие из Аргентины
+            </div>
+            <div class="nav-item blue-accent" id="nav-doc-2" onclick="loadDoc(2)">
+                <span class="nav-num">03</span> Альтернативы (API + UI)
+            </div>
+            <div class="nav-item blue-accent" id="nav-doc-3" onclick="loadDoc(3)">
+                <span class="nav-num">04</span> Сводка &amp; Матрица решений
+            </div>
+        </nav>
+
+        <div id="nowPlayingPill" class="now-playing-pill hidden" onclick="showView('podcast')">
+            <i class="fa-solid fa-volume-high"></i>
+            <span>Аудиоразбор играет • открыть</span>
+        </div>
+        <div class="sidebar-footer"><div class="sidebar-footer">
+    <span>CC BY 4.0</span>
+    <a href="https://github.com/denser-ru/claude-access-2026-guide" target="_blank" style="color:var(--text-secondary); text-decoration:none;">
+        <i class="fa-brands fa-github"></i> GitHub
+    </a>
+</div>
+            <span>CC BY 4.0</span>
+            <a href="https://github.com/denser-ru/claude-access-2026-guide" target="_blank" style="color:var(--text-secondary); text-decoration:none;">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+        </div>
+    </aside>
+
+    <main>
+        <div class="top-bar">
+            <div class="breadcrumb">
+                <i id="topIcon" class="fa-solid fa-compass" style="color:var(--accent-amber);"></i>
+                <span id="pageTitle">Главная: Стратегия безопасного доступа к Claude в 2026 году</span>
+            </div>
+            <div class="top-actions">
+                <a id="topDownloadBtn" href="assets/pdf/presentation.pdf" class="btn hidden" download>
+                    <i class="fa-solid fa-download"></i> <span id="topDownloadLabel">Скачать PDF</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== 1. ГЛАВНАЯ (HERO + ПРОДАЖА ТЕЗИСА) ===== -->
+        <section id="view-overview">
+            <div class="hero-card">
+                <img class="hero-bg" src="assets/images/claude_security_hero.webp" alt="Claude Security Architecture" onerror="this.style.display='none'">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> Исследование 2026 • Антифрод &amp; Инфраструктура</div>
+                    <h2>Почему обычные VPN больше не спасают аккаунт Claude — и что работает вместо них</h2>
+                    <p>После ноябрьского обновления политики Anthropic отсекает несоответствия TLS-отпечатков, таймзоны и платёжного профиля через Persona KYC. Здесь собраны факты, разбор рисков для помощника из Аргентины и 2 схемы с максимальной выживаемостью.</p>
+                    <div class="hero-cta-row">
+                        <button class="btn" onclick="loadDoc(3)"><i class="fa-solid fa-table-cells"></i> Матрица решений (Отчёт 04)</button>
+                        <button class="btn btn-purple" onclick="showView('podcast')"><i class="fa-solid fa-headphones"></i> Слушать разбор (MP3)</button>
+                        <button class="btn btn-glass" onclick="showView('slides')"><i class="fa-solid fa-images"></i> 11 слайдов</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value amber">11.4 млн</div>
+                    <div class="kpi-label">Блокировок за H1 2026</div>
+                    <div class="kpi-sub">Только 10.55% апелляций успешны — повторная покупка «резидентских» прокси без смены окружения ведёт к мгновенному бану.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value emerald">0% риска</div>
+                    <div class="kpi-label">OpenRouter API + TypingMind</div>
+                    <div class="kpi-sub">Официальный биллинг через агрегатор без геоблока: полный опыт Claude.ai (включая Артефакты) и оплата по факту.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value purple">9.5 / 10</div>
+                    <div class="kpi-label">RDP на ПК в Аргентине</div>
+                    <div class="kpi-sub">Если нужен именно нативный Claude.ai: чистый локальный IP + железо + таймзона без утечек отпечатка браузера.</div>
+                </div>
+            </div>
+
+            <div class="media-banner">
+                <div class="media-card purple-hover" onclick="showView('podcast')">
+                    <div>
+                        <div class="media-card-header">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>Аудиопересказ (Deep Dive Podcast)</span>
+                        </div>
+                        <p class="media-card-desc" style="margin-top:10px;">
+                            Короткий и плотный разговорный разбор всех четырёх отчётов: от ловушки Persona KYC до реальной экономики OpenRouter vs подписка Max.
+                        </p>
+                    </div>
+                    <span class="media-card-action">Открыть плеер <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+
+                <div class="media-card" onclick="showView('slides')">
+                    <div>
+                        <div class="media-card-header">
+                            <i class="fa-solid fa-file-powerpoint"></i>
+                            <span>Презентация (11 слайдов + PDF)</span>
+                        </div>
+                        <p class="media-card-desc" style="margin-top:10px;">
+                            Визуальные схемы TLS JA4+, проверки Persona, архитектура RDP и итоговая таблица сравнения 5 способов доступа.
+                        </p>
+                    </div>
+                    <span class="media-card-action">Смотреть слайды <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <i class="fa-solid fa-route" style="color:var(--accent-amber);"></i>
+                Полные текстовые исследования (по порядку 01 → 04)
+            </div>
+
+            <div class="roadmap-grid">
+                <div class="roadmap-card" onclick="loadDoc(0)">
+                    <div class="roadmap-step">01</div>
+                    <div>
+                        <h4>Анализ политики блокировок и антифрода</h4>
+                        <p>Хроника банов 2026, Supported Regions Policy, TLS JA3/JA4+, сетевой стек и протокол Persona KYC.</p>
+                    </div>
+                </div>
+                <div class="roadmap-card" onclick="loadDoc(1)">
+                    <div class="roadmap-step">02</div>
+                    <div>
+                        <h4>Практическое руководство: Аргентина</h4>
+                        <p>Почему RDP на домашний ПК друга надёжнее WireGuard-роутера, и какие риски ложатся на карту и документы связного.</p>
+                    </div>
+                </div>
+                <div class="roadmap-card" onclick="loadDoc(2)">
+                    <div class="roadmap-step">03</div>
+                    <div>
+                        <h4>Альтернативные методы (API + UI)</h4>
+                        <p>Настройка OpenRouter + TypingMind, Prompt Caching, AWS Bedrock, GCP Vertex AI, Claude Code CLI и Roo Code.</p>
+                    </div>
+                </div>
+                <div class="roadmap-card" onclick="loadDoc(3)">
+                    <div class="roadmap-step">04</div>
+                    <div>
+                        <h4>Сводка и Матрица принятия решений</h4>
+                        <p>Итоговое сравнение всех 5 вариантов по цене, задержке, качеству UX и риску потери аккаунта.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 2. АУДИОПЕРЕСКАЗ ===== -->
+        <section id="view-podcast" class="hidden">
+            <div class="glass-panel">
+                <span class="media-badge badge-purple"><i class="fa-solid fa-podcast"></i> Audio Overview • Deep Dive Episode</span>
+                <h2 style="font-size:23px; margin-bottom:8px;">За что Claude заблокировал миллионы пользователей</h2>
+                <p style="color:var(--text-secondary); font-size:14.5px;">Разговорный разбор причин массовых банов 2026 года, детекции антифрода Anthropic, рисков для аргентинского помощника и работы через API.</p>
+
+                <div class="player-box">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fa-solid fa-headphones" style="font-size:26px; color:#c4b5fd;"></i>
+                        <div>
+                            <div style="font-weight:700;">claude-bans-overview.mp3</div>
+                            <div style="font-size:12px; color:var(--text-muted);">44.1 kHz Stereo • Воспроизведение не прерывается при переходе к отчётам и слайдам</div>
+                        </div>
+                    </div>
+
+                    <audio id="podcastAudio" controls preload="metadata" style="width:100%;">
+                        <source src="assets/audio/claude-bans-overview.mp3" type="audio/mpeg">
+                        Ваш браузер не поддерживает воспроизведение MP3.
+                    </audio>
+
+                    <div class="audio-controls-row">
+                        <div class="speed-group">
+                            <span style="font-size:12px; color:var(--text-muted); margin-right:4px;">Скорость:</span>
+                            <button class="btn btn-glass speed-btn active-speed" onclick="setAudioSpeed(1, this)">1x</button>
+                            <button class="btn btn-glass speed-btn" onclick="setAudioSpeed(1.25, this)">1.25x</button>
+                            <button class="btn btn-glass speed-btn" onclick="setAudioSpeed(1.5, this)">1.5x</button>
+                            <button class="btn btn-glass speed-btn" onclick="setAudioSpeed(2, this)">2x</button>
+                        </div>
+                        <a href="assets/audio/claude-bans-overview.mp3" download class="btn btn-purple">
+                            <i class="fa-solid fa-download"></i> Скачать MP3
+                        </a>
+                    </div>
+                </div>
+
+                <h3 style="color:var(--accent-amber); font-size:15.5px; margin:20px 0 10px;">Что разбирается в выпуске:</h3>
+                <ul style="color:var(--text-secondary); padding-left:20px; font-size:14px; line-height:1.8;">
+                    <li><strong>Хроника банов 2026:</strong> 11.4 млн блокировок и жёсткая политика от 12 ноября.</li>
+                    <li><strong>Ловушка Persona KYC:</strong> как несовпадение профиля и документов мгновенно сжигает аккаунт.</li>
+                    <li><strong>Анатомия антифрода:</strong> TLS JA4+, TTL, WebGL, таймзоны и провал обычных VPN.</li>
+                    <li><strong>Аргентинский связной:</strong> RDP к реальному ПК в Буэнос-Айресе против риска для карты друга.</li>
+                    <li><strong>Рабочий выход:</strong> связка OpenRouter API + TypingMind с Артефактами и нулевым риском бана.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== 3. ПРЕЗЕНТАЦИЯ ===== -->
+        <section id="view-slides" class="hidden">
+            <div class="glass-panel">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;">
+                    <div>
+                        <span class="media-badge badge-amber"><i class="fa-solid fa-sliders"></i> Slide Deck • 11 слайдов</span>
+                        <h2 style="font-size:23px; margin-bottom:6px;">Интерактивная презентация исследования</h2>
+                        <p style="color:var(--text-secondary); font-size:14px;">Листайте стрелками <code>←</code> / <code>→</code> или кликните по картинке для полноэкранного режима.</p>
+                    </div>
+                    <a href="assets/pdf/presentation.pdf" download class="btn">
+                        <i class="fa-solid fa-file-pdf"></i> Скачать presentation.pdf
+                    </a>
+                </div>
+
+                <div class="slide-viewer">
+                    <div class="slide-stage">
+                        <img id="mainSlideImg" src="" alt="" onclick="openLightbox()">
+                    </div>
+                    <div class="slide-toolbar">
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn btn-glass" onclick="changeSlide(-1)"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+                            <button class="btn btn-glass" onclick="changeSlide(1)">Вперёд <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <span id="slideCounter" style="font-size:13px; color:var(--text-secondary); font-weight:600;"></span>
+                        <button class="btn" onclick="openLightbox()"><i class="fa-solid fa-expand"></i> На весь экран</button>
+                    </div>
+                    <div id="slideCaption" class="slide-caption"></div>
+                </div>
+
+                <div id="slideGrid" class="slide-grid"></div>
+            </div>
+        </section>
+
+        <!-- ===== 4. ТЕКСТОВЫЕ ОТЧЁТЫ ===== -->
+        <section id="view-doc" class="hidden">
+            <div class="glass-panel">
+                <div id="docContent" class="markdown-body"></div>
+                <div id="docFooterNav" class="doc-footer-nav"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Полноэкранный лайтбокс для слайдов -->
+    <div id="lightbox" class="lightbox" onclick="if (event.target === this) closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрыть">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)" aria-label="Предыдущий"><i class="fa-solid fa-chevron-left"></i></button>
+        <img id="lightboxImg" src="" alt="Слайд во весь экран">
+        <button class="lightbox-nav lightbox-next" onclick="changeSlide(1)" aria-label="Следующий"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        // Если пережали слайды в .webp или .jpg, поменяйте 'png' на 'webp' или 'jpg'
+        const SLIDE_EXT = 'webp';
+
+        const DOCS = [
+            {
+                id: '01_Anthropic_Bans_and_AntiFraud_Analysis_2026',
+                short: '01. Анализ банов и антифрода',
+                title: '01. Политика блокировок и архитектура антифрода Anthropic (2026)'
+            },
+            {
+                id: '02_Claude_Access_Argentina_Russia_Guide',
+                short: '02. Содействие из Аргентины',
+                title: '02. Практическое руководство: Доступ через Аргентину (RDP и VPN)'
+            },
+            {
+                id: '03_Claude_Alternative_Access_Methods',
+                short: '03. Альтернативы API + UI',
+                title: '03. Альтернативные способы доступа: OpenRouter, TypingMind, Bedrock, Vertex'
+            },
+            {
+                id: '04_Claude_Access_Executive_Summary_and_Decision_Matrix',
+                short: '04. Сводка & Матрица',
+                title: '04. Сводное экспертное заключение & Матрица решений'
+            }
+        ];
+
+        const SLIDES = [
+            { title: 'Слайд 1: Титул', desc: 'Безопасность и инфраструктура доступа к Anthropic Claude в 2026 году.' },
+            { title: 'Слайд 2: Масштаб бана', desc: '11,4 млн банов за 1-е полугодие 2026 г., 10,55% успешных апелляций.' },
+            { title: 'Слайд 3: Новая политика', desc: 'Supported Regions Policy от 12 ноября: местоположение, юр. адрес, бенефициары.' },
+            { title: 'Слайд 4: Архитектура антифрода', desc: 'TLS JA3/JA4+, p0f/TTL сетевой стек, Canvas/WebGL и динамика ввода.' },
+            { title: 'Слайд 5: Протокол Persona KYC', desc: 'Проверка физических ID-документов и live-селфи в реальном времени.' },
+            { title: 'Слайд 6: Схема RDP (Аргентина)', desc: 'Подключение к ПК в Аргентине: 100% резидентский IP и честная таймзона (9.5/10).' },
+            { title: 'Слайд 7: Домашний VPN (Аргентина)', desc: 'WireGuard на роутере друга: риски Fingerprint Mismatch и изоляция профиля.' },
+            { title: 'Слайд 8: Риски для аргентинца', desc: 'Вызов Persona KYC, черный список карт и номеров в Stripe и Anthropic.' },
+            { title: 'Слайд 9: OpenRouter + TypingMind', desc: 'Полное воссоздание опыта Claude.ai с Артефактами и 0% риска бана.' },
+            { title: 'Слайд 10: Облака и IDE', desc: 'AWS Bedrock, GCP Vertex AI, Claude Code CLI, Roo Code и Prompt Caching.' },
+            { title: 'Слайд 11: Матрица решений', desc: 'Итоговое сопоставление всех 5 вариантов по надежности, лагу и цене.' }
+        ];
+
+        let currentView = 'overview';
+        let currentSlide = 0;
+        let slidesInitialized = false;
+
+        function slideSrc(index) {
+            return `assets/images/slides/slide-${index + 1}.${SLIDE_EXT}`;
+        }
+
+        function setActiveNav(id) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active');
+        }
+
+        function hideAllViews() {
+            ['overview', 'podcast', 'slides', 'doc'].forEach(v => {
+                document.getElementById('view-' + v).classList.add('hidden');
+            });
+        }
+
+        function setTopBar(iconClass, title, downloadHref = null, downloadLabel = 'Скачать PDF') {
+            document.getElementById('topIcon').className = iconClass;
+            document.getElementById('pageTitle').innerText = title;
+
+            const btn = document.getElementById('topDownloadBtn');
+            if (downloadHref) {
+                btn.href = downloadHref;
+                document.getElementById('topDownloadLabel').innerText = downloadLabel;
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        }
+
+        function showView(viewName) {
+            currentView = viewName;
+            hideAllViews();
+            document.getElementById('view-' + viewName).classList.remove('hidden');
+            setActiveNav('nav-' + viewName);
+
+            if (viewName === 'overview') {
+                setTopBar('fa-solid fa-compass', 'Главная: Стратегия безопасного доступа к Claude в 2026 году');
+                location.hash = 'overview';
+            } else if (viewName === 'podcast') {
+                setTopBar('fa-solid fa-headphones', 'Аудиопересказ: За что Claude заблокировал миллионы пользователей', 'assets/audio/claude-bans-overview.mp3', 'Скачать MP3');
+                location.hash = 'podcast';
+            } else if (viewName === 'slides') {
+                setTopBar('fa-solid fa-file-powerpoint', 'Презентация: Блокировки аккаунтов Claude и альтернативы 2026', 'assets/pdf/presentation.pdf', 'Скачать PDF');
+                if (!slidesInitialized) initSlidesGrid();
+                renderSlideViewer();
+                location.hash = 'slides';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function loadDoc(index) {
+            const doc = DOCS[index];
+            if (!doc) return;
+
+            currentView = 'doc';
+            hideAllViews();
+            document.getElementById('view-doc').classList.remove('hidden');
+            setActiveNav('nav-doc-' + index);
+            setTopBar('fa-solid fa-file-lines', doc.title, `assets/pdf/${doc.id}.pdf`, 'Скачать PDF отчёта');
+            location.hash = `doc-0${index + 1}`;
+
+            const container = document.getElementById('docContent');
+            container.innerHTML = '<p style="color:var(--text-muted)">Загрузка отчёта...</p>';
+
+            try {
+                const res = await fetch(`docs/${doc.id}.md`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const text = await res.text();
+                container.innerHTML = marked.parse(text);
+                container.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+            } catch (err) {
+                container.innerHTML = `
+                    <p style="color:#fca5a5;">Не удалось загрузить <code>docs/${doc.id}.md</code> (${err.message}).</p>
+                    <p style="color:var(--text-secondary); font-size:13.5px;">
+                        Если страница открыта напрямую как <code>file://</code>, браузер блокирует <code>fetch()</code>. Запустите локальный сервер в корне проекта: <code>python3 -m http.server 8000</code> и перейдите на <code>http://localhost:8000</code>.
+                    </p>
+                `;
+            }
+
+            const prevBtn = index > 0
+                ? `<button class="btn btn-glass" onclick="loadDoc(${index - 1})"><i class="fa-solid fa-arrow-left"></i> ${DOCS[index - 1].short}</button>`
+                : `<button class="btn btn-glass" onclick="showView('overview')"><i class="fa-solid fa-compass"></i> На главную</button>`;
+
+            const nextBtn = index < DOCS.length - 1
+                ? `<button class="btn" onclick="loadDoc(${index + 1})">${DOCS[index + 1].short} <i class="fa-solid fa-arrow-right"></i></button>`
+                : `<button class="btn btn-purple" onclick="showView('slides')">Смотреть презентацию <i class="fa-solid fa-arrow-right"></i></button>`;
+
+            document.getElementById('docFooterNav').innerHTML = prevBtn + nextBtn;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setAudioSpeed(rate, btn) {
+            const audio = document.getElementById('podcastAudio');
+            audio.playbackRate = rate;
+            document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active-speed'));
+            btn.classList.add('active-speed');
+        }
+
+        function initSlidesGrid() {
+            slidesInitialized = true;
+            document.getElementById('slideGrid').innerHTML = SLIDES.map((s, idx) => `
+                <div class="slide-card ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">
+                    <img class="slide-thumb" src="${slideSrc(idx)}" alt="${s.title}" loading="lazy">
+                    <div class="slide-card-body">
+                        <h4>${s.title}</h4>
+                        <p>${s.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderSlideViewer() {
+            const slide = SLIDES[currentSlide];
+            const src = slideSrc(currentSlide);
+
+            const mainImg = document.getElementById('mainSlideImg');
+            mainImg.src = src;
+            mainImg.alt = slide.title;
+
+            document.getElementById('slideCounter').innerText = `Слайд ${currentSlide + 1} из ${SLIDES.length}`;
+            document.getElementById('slideCaption').innerHTML = `<strong>${slide.title}:</strong> ${slide.desc}`;
+
+            document.querySelectorAll('.slide-card').forEach((card, idx) => {
+                card.classList.toggle('active', idx === currentSlide);
+            });
+
+            if (document.getElementById('lightbox').classList.contains('open')) {
+                document.getElementById('lightboxImg').src = src;
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = (index + SLIDES.length) % SLIDES.length;
+            renderSlideViewer();
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        function openLightbox() {
+            document.getElementById('lightboxImg').src = slideSrc(currentSlide);
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        // Индикатор играющего подкаста в сайдбаре
+        const audioEl = document.getElementById('podcastAudio');
+        const pillEl = document.getElementById('nowPlayingPill');
+        audioEl.addEventListener('play', () => pillEl.classList.remove('hidden'));
+        audioEl.addEventListener('pause', () => pillEl.classList.add('hidden'));
+        audioEl.addEventListener('ended', () => pillEl.classList.add('hidden'));
+
+        // Клавиатурная навигация для слайдов
+        document.addEventListener('keydown', (e) => {
+            if (currentView !== 'slides') return;
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Восстановление вкладки по URL-хэшу при обновлении страницы
+        (function initFromHash() {
+            const h = location.hash.replace('#', '');
+            if (h === 'podcast') showView('podcast');
+            else if (h === 'slides') showView('slides');
+            else if (h.startsWith('doc-0')) {
+                const idx = parseInt(h.replace('doc-0', ''), 10) - 1;
+                if (idx >= 0 && idx < DOCS.length) loadDoc(idx);
+                else showView('overview');
+            } else {
+                showView('overview');
+            }
+        })();
+    </script>
+</body>
+</html>
